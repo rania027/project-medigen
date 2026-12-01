@@ -1,86 +1,62 @@
-# Project MEDIGEN - Intelligent Clinical Decision Support System (CDSS)
-### Haute-Clinical Diagnostic Intelligence & Patient Governance Platform
+# MEDIGEN — Multimodal Healthcare SaaS Platform
 
-Developed for the Indian Healthcare Hackathon, **Project MEDIGEN** transforms healthcare delivery through multimodal AI-assisted diagnostics, strict DPDP Act (2023) privacy compliance, and Ayushman Bharat Digital Mission (ABDM) integration.
-
----
-
-## 🌟 Key Features & Problem Statement Coverage
-
-| Capability | Module & Implementation | Compliance / Tech Stack |
-| :--- | :--- | :--- |
-| **Multimodal OCR & Prescription Parsing** | `POST /api/ocr-parse` via TrOCR & LayoutLMv3 | Redacts Aadhaar & PII client-side before parsing |
-| **Radiology Segmentation & Hotspot ROI** | `POST /api/segment-image` with DenseNet-121 & Med-SAM | Lung, Bone, Soft Tissue windows, DICOM HUD, Calipers |
-| **Predictive Patient Risk Scoring** | `POST /api/predict-risk` assessing vitals + biomarkers | 0–100 risk score, Respiratory, Renal & Sepsis vector tiers |
-| **Drug-Drug Interaction (DDI) Engine** | `POST /api/drug-interaction` against CDSCO Schedule H/H1 | Flags Metformin + Contrast CIN risk & Penicillin allergies |
-| **Explainable AI (XAI) Rationale** | `POST /api/xai-explain` via BioMistral-7B ensemble | Step-by-step reasoning tree with ICMR & IDSA citations |
-| **Role-Based Access Control (RBAC)** | Patient, Doctor, and Admin security isolation | Enforces DPDP Act §7(2) patient self-sovereign boundaries |
-| **Ephemeral Doctor Access PIN** | 15-minute expiring cryptographic token (`492-817`) | ABDM federated consent management architecture |
-| **Statutory Observability & Audit Trails** | Immutable cryptographically hashed ledger | Logs timestamp, doctor NMC Reg No., patient ABHA ID |
+MEDIGEN is a web-based healthcare management platform designed to streamline interactions between patients, doctors, and healthcare administrators. The platform centralizes appointment workflows, patient records, and administrative operations into three dedicated role-based portals, improving accessibility and clinical coordination.
 
 ---
 
-## 🎨 Haute-Clinical Design Palette
-- **Canvas Base:** `#FDFBF7` (Warm Ivory Off-White) - anti-glare, comforting for clinicians
-- **Deep Mineral Teal:** `#214B4C` / `#3A6364` - primary actions & decisive clinical states
-- **Sage Green:** `#8A9A86` & `#536251` - stable physiological ranges & contextual validation
-- **Highlights:** Soft Mint (`#D1E7DD`), Muted Lavender (`#E2D9F3`), Muted Peach (`#F8D7DA`)
-- **Typography:** *Bodoni Moda* (editorial serif headlines) & *Plus Jakarta Sans* (tabular numeric data)
+## Technologies Used
+
+- **Frontend:** HTML5, CSS3, JavaScript (React / Web Interface)
+- **Backend & Database:** Python / Node.js, Supabase / PostgreSQL (or MySQL)
+- **AI & Multimodal Features:** AI-assisted symptom/medical data processing
+- **Tools & Deployment:** Git, GitHub, VS Code, Vercel
 
 ---
 
-## 🚀 Quick Start Guide
+## Features
+
+- **Role-Based Dashboards:** Dedicated interfaces and access controls for **Patients**, **Doctors**, and **Administrators**.
+- **Patient Module:** Allows patients to register, view medical records, book/manage appointments, and interact with multimodal health tools.
+- **Doctor Module:** Enables doctors to review patient profiles, manage consultation schedules, and update clinical notes/prescriptions.
+- **Administrator Module:** Provides system-wide oversight to manage users, monitor platform activity, and oversee healthcare records.
+- **Responsive Design:** Clean, accessible user interface optimized for desktop and mobile browsers.
+
+---
+
+## Execution Instructions
 
 ### Prerequisites
-- Node.js (v18+)
-- Python (v3.10+)
+- Modern web browser (Chrome, Edge, or Firefox)
+- [Git](https://git-scm.com/) installed on your system
+- Node.js (v18+) or Python (3.9+), depending on your local environment setup
 
-### 1. Launch Everything in One Click
-On Windows:
-```cmd
-run.bat
-```
+### Steps to Run Locally
 
-On Linux / macOS:
-```bash
-chmod +x start.sh
-./start.sh
-```
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/<your-medigen-repo>.git
+   ```
 
-### 2. Manual Development Mode
-#### Backend:
-```bash
-# Install Python dependencies
-pip install -r backend/requirements.txt
+2. **Navigate to the project directory:**
+   ```bash
+   cd <your-medigen-repo>
+   ```
 
-# Start FastAPI server
-python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
-```
-- API Docs (Swagger): [http://localhost:8000/docs](http://localhost:8000/docs)
-- Health Telemetry: [http://localhost:8000/api/health](http://localhost:8000/api/health)
+3. **Install dependencies (if applicable):**
+   ```bash
+   npm install
+   ```
+   *(If your project uses static HTML/CSS/JS without a package manager, skip this step.)*
 
-#### Frontend:
-```bash
-# Install node packages
-npm install
+4. **Configure environment variables (if applicable):**
+   Create a `.env` file in the root directory and add your database/API keys:
+   ```env
+   VITE_SUPABASE_URL=your_project_url
+   VITE_SUPABASE_ANON_KEY=your_anon_key
+   ```
 
-# Start Vite dev server
-npm run dev
-```
-- Web Application: [http://localhost:5173](http://localhost:5173)
-
----
-
-## 🔐 Credentials & Demo Walkthrough for Judges
-
-Click any of the **Demo Quick-Load** buttons on the Login screen:
-1. **Doctor Persona (`Dr. Ananya Sharma, MD`)**
-   - NMC Reg: `DMC-49102-DL`
-   - Explore the 3-column diagnostic cockpit, DICOM segmentations, DDI warnings, and approve the clinical plan.
-2. **Patient Persona (`Rajesh Kumar`)**
-   - ABHA ID: `91-4829-1092-4819`
-   - Generate a 15-minute Doctor Access PIN, upload a medical PDF/report, and view the AI Plain-Language summary.
-3. **Admin Persona (`Dr. Vikramaditya Roy`)**
-   - CMIO & DPDP Compliance Lead
-   - Inspect immutable audit ledgers, test model latency, and export statutory logs.
-
+5. **Run the application:**
+   ```bash
+   npm run dev
+   ```
+   *(Or open `index.html` directly in your browser / via VS Code Live Server for static builds.)*

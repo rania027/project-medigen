@@ -34,7 +34,7 @@ MEDIGEN is a web-based healthcare management platform designed to streamline int
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/<your-medigen-repo>.git
+   git clone https://github.com/rania027/project-medigen.git
    ```
 
 2. **Navigate to the project directory:**
